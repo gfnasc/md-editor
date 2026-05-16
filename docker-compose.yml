@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    container_name: workshop-ia
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+    command: npm run dev

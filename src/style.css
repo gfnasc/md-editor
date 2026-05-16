@@ -1,0 +1,327 @@
+/* ═══════════════════════════════════════════════════════════════
+   Design Tokens
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+  --color-bg:             #0f172a;
+  --color-sidebar:        #1e293b;
+  --color-sidebar-hover:  #334155;
+  --color-toolbar:        #0c1322;
+  --color-editor:         #13192b;
+  --color-preview:        #ffffff;
+  --color-border:         #2d3f5a;
+  --color-text:           #cbd5e1;
+  --color-text-muted:     #64748b;
+  --color-accent:         #3b82f6;
+  --color-accent-hover:   #2563eb;
+  --color-danger:         #ef4444;
+  --color-success:        #10b981;
+  --color-warning:        #f59e0b;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Fira Code', 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Reset
+   ═══════════════════════════════════════════════════════════════ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #app {
+  height: 100%;
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   App Layout  (toolbar 48 px + main que ocupa o resto)
+   ═══════════════════════════════════════════════════════════════ */
+.app {
+  display: grid;
+  grid-template-rows: 48px 1fr;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ── Toolbar ──────────────────────────────────────────────────── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  background: var(--color-toolbar);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.current-title {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.save-status {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 99px;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.save-status.saving { color: var(--color-warning); }
+.save-status.saved  { color: var(--color-success); }
+
+.btn-export {
+  padding: 6px 14px;
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.btn-export:hover:not(:disabled) { background: var(--color-accent-hover); }
+.btn-export:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ── Main grid (sidebar | editor | preview) ───────────────────── */
+.main {
+  display: grid;
+  grid-template-columns: 240px 1fr 1fr;
+  overflow: hidden;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Sidebar
+   ═══════════════════════════════════════════════════════════════ */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-sidebar);
+  border-right: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.sidebar-header {
+  padding: 14px 12px 12px;
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.app-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 10px;
+}
+
+.btn-create {
+  width: 100%;
+  padding: 8px;
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-create:hover { background: var(--color-accent-hover); }
+
+/* Note list */
+.note-list {
+  list-style: none;
+  overflow-y: auto;
+  flex: 1;
+  padding: 8px;
+}
+
+.note-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  border-left: 2px solid transparent;
+  transition: background 0.12s, border-color 0.12s;
+  margin-bottom: 2px;
+}
+.note-item:hover               { background: var(--color-sidebar-hover); }
+.note-item.active              { background: rgba(59,130,246,.15); border-left-color: var(--color-accent); }
+
+.note-item-info {
+  flex: 1;
+  overflow: hidden;
+}
+
+.note-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.note-date {
+  display: block;
+  font-size: 11px;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.btn-delete {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: 11px;
+  cursor: pointer;
+  padding: 3px 5px;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity 0.12s, background 0.12s, color 0.12s;
+}
+.note-item:hover .btn-delete       { opacity: 1; }
+.btn-delete:hover                  { background: rgba(239,68,68,.15); color: var(--color-danger); }
+
+.empty-state {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  line-height: 1.7;
+  padding: 32px 16px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Panes (Editor + Preview)
+   ═══════════════════════════════════════════════════════════════ */
+.editor-pane,
+.preview-pane {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.editor-pane { border-right: 1px solid var(--color-border); }
+
+.pane-header {
+  padding: 7px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.editor-pane .pane-header { background: var(--color-editor); }
+.preview-pane .pane-header { background: #f8fafc; color: #94a3b8; }
+
+/* ── Textarea do editor ───────────────────────────────────────── */
+.editor {
+  flex: 1;
+  width: 100%;
+  padding: 20px 24px;
+  background: var(--color-editor);
+  color: #dde4f0;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.75;
+  border: none;
+  resize: none;
+  outline: none;
+  tab-size: 2;
+}
+.editor::placeholder { color: #2d3f5a; }
+
+/* ── Preview (HTML renderizado) ──────────────────────────────── */
+.preview-pane { background: var(--color-preview); }
+
+.preview {
+  flex: 1;
+  padding: 28px 36px;
+  overflow-y: auto;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.75;
+  color: #1e293b;
+}
+
+/* Tipografia Prose */
+.prose h1 { font-size: 2em; font-weight: 700; margin: 0 0 .5em; line-height: 1.2; border-bottom: 2px solid #e2e8f0; padding-bottom: .3em; }
+.prose h2 { font-size: 1.5em; font-weight: 700; margin: 1.4em 0 .4em; }
+.prose h3 { font-size: 1.2em; font-weight: 600; margin: 1.2em 0 .35em; }
+.prose p  { margin-bottom: 1em; }
+.prose ul, .prose ol { padding-left: 1.5em; margin-bottom: 1em; }
+.prose li { margin-bottom: .3em; }
+.prose strong { font-weight: 700; }
+.prose em     { font-style: italic; }
+.prose a      { color: #3b82f6; text-decoration: underline; }
+.prose hr     { border: none; border-top: 1px solid #e2e8f0; margin: 1.5em 0; }
+.prose blockquote {
+  border-left: 4px solid #3b82f6;
+  padding: .2em 1em;
+  margin: 1em 0;
+  color: #64748b;
+  font-style: italic;
+  background: #f8fafc;
+  border-radius: 0 4px 4px 0;
+}
+.prose code {
+  font-family: var(--font-mono);
+  background: #f1f5f9;
+  padding: .1em .4em;
+  border-radius: 4px;
+  font-size: .875em;
+  color: #0f172a;
+}
+.prose pre {
+  background: #1e293b;
+  color: #e2e8f0;
+  padding: 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin-bottom: 1em;
+}
+.prose pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+
+/* ── Estado vazio (sem nota ativa) ───────────────────────────── */
+.empty-editor {
+  grid-column: 2 / 4;   /* ocupa as colunas do editor e preview */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-editor);
+}
+
+.empty-hint {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Scrollbars personalizadas
+   ═══════════════════════════════════════════════════════════════ */
+::-webkit-scrollbar        { width: 6px; height: 6px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: #2d3f5a; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3d5070; }
